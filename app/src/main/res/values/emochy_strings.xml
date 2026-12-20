@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="emochy_owner">Emochy • Emu</string>
+    <string name="emochy_description">Personal edition maintained by Emu. Separate app storage, local module imports and manual APK updates.</string>
+    <string name="emochy_origin">Based on Mochy Music by realidkroo (Roo) and its contributors, including key.
+https://github.com/realidkroo/Mochy-Music
+The original project builds on ViviMusic and Metrolist. Original author notices and third-party licenses are retained.
+Modified by Emu on 2026-12-20. Licensed under GPL-3.0.</string>
+    <string name="emochy_manual_updates">Updates are managed by Emu. Install a newer Emochy APK signed with the same key to keep your data.</string>
+    <string name="emochy_local_modules">Local modules</string>
+</resources>
