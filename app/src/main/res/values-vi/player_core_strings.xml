@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="pc_audio_format_cd">Định dạng âm thanh</string>
+    <string name="pc_search_suggestions">Có gợi ý</string>
+    <string name="pc_corner_custom">Tùy chỉnh</string>
+    <string name="pc_corner_value">Giá trị</string>
+    <string name="pc_corner_adjust">Hoặc điều chỉnh độ bo góc</string>
+    <string name="pc_corner_radius">Độ bo góc: %1$ddp</string>
+    <string name="pc_preview">Xem trước</string>
+    <string name="pc_like_mixing">Đang mix…</string>
+    <string name="pc_no_lyrics_found">Không tìm thấy lời bài hát</string>
+    </resources>

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="module_origin_built_in">Tích hợp sẵn · v%1$s</string>
+    <string name="module_origin_app">Ứng dụng module · v%1$s</string>
+    <string name="module_origin_web">Từ liên kết · v%1$s</string>
+    <string name="module_origin_file">Từ tệp · v%1$s</string>
+    <string name="modules_find_more">Tìm thêm nguồn</string>
+    <string name="modules_third_party">Module do người khác tạo ra, nên mọi báo cáo về module bên thứ ba sẽ bị bỏ qua. Muốn tự làm module của riêng bạn?</string>
+    <string name="modules_third_party_docs">Xem tài liệu</string>
+    <string name="modules_looks">Module giao diện</string>
+    <string name="modules_looks_empty">Chưa có gì ở đây, hãy thêm một module</string>
+    <string name="modules_sources">Module JS &amp; nguồn</string>
+    <string name="modules_swipe_to_delete">Vuốt để xóa, kéo các thanh để sắp xếp lại</string>
+    <string name="modules_find_more_body">Module là một dịch vụ do người khác vận hành. Emochy chỉ yêu cầu nó cung cấp bài hát, lời bài hát hoặc giao diện, và nó không thể chạm vào bất kỳ thứ gì khác trong ứng dụng.</string>
+    <string name="modules_add_from_file">Thêm từ tệp</string>
+    <string name="modules_add_from_file_body">Module ai đó gửi cho bạn dưới dạng .zip. Module giao diện chạy được ngay từ tệp, module tự mang theo mã cũng vậy. Các module phát bài hát hoặc lời bài hát khác cần dịch vụ của chúng trực tuyến.</string>
+    <string name="modules_catalog">Từ danh mục</string>
+    <string name="modules_catalog_failed">Không thể tải danh mục. Hãy kiểm tra kết nối mạng và mở lại mục này.</string>
+    <string name="modules_catalog_empty">Danh mục chưa có gì. Hãy dán liên kết của module ở trên để thêm.</string>
+    <string name="modules_cancel">Để sau</string>
+    <string name="module_server_remove">Xóa %1$s</string>
+    <string name="module_shader_needs_13">Shader trình phát của nó cần Android 13, nên điện thoại này dùng bản dự phòng.</string>
+    <string name="module_glass_needs_13">Hiệu ứng kính của nó cần Android 13 trở lên, nên điện thoại này giữ hiệu ứng mờ của Emochy.</string>
+    <string name="quality_provider_footnote">Chạm vào YouTube Music để bật hoặc tắt, hoặc chạm vào một module để mở trang của nó. Kéo tay cầm để đổi thứ tự: mỗi bài hát sẽ phát từ nguồn đầu tiên đang bật và có bài đó. Các module bạn đã tắt sẽ không hiện ở đây.</string>
+    <string name="quality_download_footnote">Cách lưu các bài hát tải xuống từ YouTube, áp dụng từ bây giờ. Các bài đã tải xuống trước đó giữ nguyên.</string>
+    <string name="quality_download_order">Thứ tự tải xuống</string>
+    <string name="quality_download_order_youtube">Tải những gì các nguồn khác không có</string>
+    <string name="quality_download_order_footnote">Mỗi lần tải xuống sẽ lấy từ nhà cung cấp đầu tiên trong đây có bài hát dưới dạng một tệp nguyên vẹn. Các luồng chia thành nhiều phần, hoặc cần giấy phép, sẽ bị bỏ qua. YouTube luôn có trong danh sách này để tải xuống, kể cả khi đã tắt cho việc phát.</string>
+    </resources>

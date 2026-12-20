@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="ps_sleep_edit_duration">Sửa thời lượng</string>
+    <string name="ps_sleep_set_timer">ĐẶT HẸN GIỜ</string>
+    <string name="ps_sleep_end_after_song">dừng sau khi bài này kết thúc</string>
+    <string name="ps_sleep_cancel_timer">HỦY HẸN GIỜ</string>
+    <string name="ps_sleep_or">hoặc</string>
+    </resources>

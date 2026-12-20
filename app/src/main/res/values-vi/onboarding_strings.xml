@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="onb_next_lower">tiếp</string>
+    <string name="onb_welcome_title">Chào mừng đến\nmochy!</string>
+    <string name="onb_welcome_subtitle">Một cách khác để nghe và\nsở hữu âm nhạc của bạn.</string>
+    <string name="onb_import_mode_subtitle">bạn muốn làm gì?</string>
+    <string name="onb_import_previous_title">Nhập dữ liệu cũ</string>
+    <string name="onb_import_previous_desc">tệp .zip bạn đã xuất từ ứng dụng cũ, gồm thư viện, lịch sử, tải xuống và cài đặt</string>
+    <string name="onb_import">Nhập</string>
+    <string name="onb_import_desc">nhập nhạc, danh sách phát và album từ các nguồn được hỗ trợ như Apple Music, Spotify, Tidal và YouTube Music</string>
+    <string name="onb_import_backup_title">Nhập từ bản sao lưu</string>
+    <string name="onb_import_backup_desc">nếu bạn tình cờ có bản sao lưu Emochy</string>
+    <string name="onb_card_profile_usr">HỒ SƠ USR#%1$s</string>
+    <string name="onb_card_of_name">THẺ CỦA %1$s</string>
+    <string name="onb_last_one">Bước cuối</string>
+    <string name="onb_last_one_subtitle">Tắt bất cứ thứ gì bạn không thích</string>
+    <string name="onb_auto_crossfade_title">Crossfade tự động</string>
+    <string name="onb_auto_crossfade_desc">Tự động chuyển bài mờ dần, phân tích cao độ, nhịp độ và hơn thế nữa để chọn thời điểm hoàn hảo</string>
+    <string name="onb_ai_filter_title">Bộ lọc nghệ sĩ AI</string>
+    <string name="onb_ai_filter_desc">Tắt mục này có thể khiến bạn nhận được đề xuất nhạc AI kém chất lượng</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="library_cached_search">Tìm trong nhạc đã lưu đệm của bạn</string>
+    <string name="library_albums_subtitle">Các album bạn đã lưu và những album chứa bài hát bạn đã thêm.</string>
+    </resources>

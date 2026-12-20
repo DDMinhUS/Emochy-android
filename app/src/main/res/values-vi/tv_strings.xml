@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tv_play_something">Phát gì đó đi</string>
+    <string name="tv_link_tap_to_unlink">Đã liên kết. Chạm để hủy liên kết.</string>
+    <string name="tv_link_enter_code">Nhập mã trên %1$s</string>
+    <string name="tv_link_code_label">Mã 6 chữ số</string>
+    <string name="tv_link_pair">Liên kết</string>
+    <string name="tv_menu_nothing_on">Không có gì đang phát</string>
+    <string name="tv_link_open_now">Đang mở. Chạm để hủy liên kết.</string>
+    <string name="tv_link_control_title">Đang mở</string>
+    <string name="tv_link_control_detail">Phát, chuyển bài và đổi trình phát của TV ngay tại đây</string>
+    </resources>

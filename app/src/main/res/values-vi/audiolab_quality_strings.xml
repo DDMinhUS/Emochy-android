@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="aq_title_first">Chất lượng</string>
+    <string name="aq_title_second">âm thanh</string>
+    <string name="aq_nothing_on">Chưa bật nguồn nào</string>
+    <string name="aq_turn_provider_on">Hãy bật một nguồn phát</string>
+    <string name="aq_section_streaming">Phát trực tuyến</string>
+    <string name="aq_section_download">Tải xuống</string>
+    <string name="aq_section_provider">Nguồn phát</string>
+    <string name="aq_youtube_status_on">Phát những bài các nguồn khác không có</string>
+    <string name="aq_youtube_status_off_none">Đang tắt và không có nguồn nào khác bật, nên sẽ không phát được bài</string>
+    <string name="aq_youtube_status_off">Đang tắt: bài các nguồn khác không có sẽ bị bỏ qua</string>
+    <string name="aq_fmt_adaptive">Thích ứng</string>
+    <string name="aq_desc_monochrome_lossless">FLAC như Monochrome cung cấp: chất lượng CD trở lên</string>
+    <string name="aq_status_sign_in_again">Đăng nhập lại</string>
+    <string name="aq_status_on">Đang bật</string>
+    <string name="aq_status_not_installed">Chưa cài đặt</string>
+</resources>

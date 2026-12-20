@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="appearance_player">Giao diện trình phát</string>
+    <string name="appearance_customize_player">Tùy chỉnh trình phát</string>
+    <string name="appearance_customize_player_desc">Tùy chỉnh ảnh bìa, nền và kiểu của trình phát</string>
+    <string name="appearance_customize_player_toast">Hãy phát một bài hát, rồi nhấn giữ trình phát để tùy chỉnh</string>
+    <string name="appearance_customize_lyrics">Tùy chỉnh tab lời bài hát</string>
+    <string name="appearance_customize_lyrics_desc">Kiểu và phông chữ của lời bài hát</string>
+    <string name="appearance_lyrics_motion_desc">Từ nhô lên khi được hát, nốt dài phồng ra, các dòng đổ xuống như thác</string>
+    <string name="appearance_lyrics_legacy_desc">Làn sóng gốc lướt qua các chữ đang được hát</string>
+    <string name="appearance_shader">Shader lời bài hát</string>
+    <string name="appearance_shader_desc">Hiệu ứng phát sáng cho lời đang hát (và làn sóng chữ của Kiểu 2)</string>
+    <string name="appearance_global">Giao diện chung</string>
+    <string name="appearance_blur_desc">Hiệu ứng kính mờ trên trình phát và thanh điều hướng</string>
+    <string name="appearance_blur_low_desc">Kính nhẹ hơn, giống trước bản 8.1. Mượt hơn trên máy yếu</string>
+    <string name="appearance_blur_high_desc">Kính mờ tinh tế hơn trên thanh điều hướng và trình phát</string>
+    <string name="appearance_progressive_blur_desc">Độ mờ chuyển dần mượt mà</string>
+    <string name="appearance_animation_desc">Chuyển cảnh mượt mà và làm mờ các thành phần giao diện</string>
+    </resources>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="update_switch_nightly">Chuyển sang bản Nightly</string>
+    <string name="update_not_out_yet">Chưa phát hành</string>
+    <string name="update_install_permission_error">Vui lòng cấp quyền \"Cài đặt ứng dụng không rõ nguồn gốc\" cho Emochy, sau đó nhấn Cài đặt lại.</string>
+    <string name="suggestion_choose_region">Chọn khu vực gợi ý</string>
+    <string name="suggestion_search_regions">Tìm kiếm khu vực…</string>
+    <string name="suggestion_search_desc">Tìm kiếm</string>
+    <string name="suggestion_system">Hệ thống</string>
+    <string name="suggestion_system_default">Mặc định hệ thống</string>
+    <string name="suggestion_countries_regions">Quốc gia &amp; Vùng lãnh thổ</string>
+    <string name="suggestion_selected_desc">Đã chọn</string>
+    </resources>

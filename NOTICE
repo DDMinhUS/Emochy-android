@@ -1,0 +1,11 @@
+Emochy — personal edition maintained by Emu
+Modified on 2026-12-20.
+
+Derived from Mochy Music by realidkroo (Roo) and contributors (including key).
+https://github.com/realidkroo/Mochy-Music
+Mochy is derived from ViviMusic (vivizzz007) and Metrolist (Mostafa Alagamy).
+The upstream README retains its complete acknowledgements and license notices.
+This fork remains licensed under GNU GPL version 3; see LICENSE.
+
+Changes: com.emu.emochy identity, Emochy branding, Emu edition information,
+manual updates, no donation/community/store entry points, local module imports.

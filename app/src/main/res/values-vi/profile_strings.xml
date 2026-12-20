@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="profile_total_listening_time">"Tổng thời gian\nnghe"</string>
+    <string name="profile_view_stats">"Xem thống kê  &gt;"</string>
+    <string name="profile_version_about_app">Phiên bản &amp; thông tin ứng dụng</string>
+    <string name="profile_capsule_about">Giới thiệu</string>
+    <string name="profile_meet_dev_contributors">gặp gỡ dev &amp; người đóng góp :3</string>
+    <string name="profile_join_discord">Tham gia máy chủ Discord của Emochy!</string>
+    <string name="profile_settings_title">Cài đặt</string>
+    <string name="profile_edit_button">Chỉnh sửa hồ sơ</string>
+    <string name="profile_total_listens">Tổng lượt nghe</string>
+    <plurals name="profile_unit_songs">
+        <item quantity="other">Bài hát</item>
+    </plurals>
+    <plurals name="profile_unit_minutes">
+        <item quantity="other">Phút</item>
+    </plurals>
+    <plurals name="profile_unit_hours">
+        <item quantity="other">Giờ</item>
+    </plurals>
+    <string name="profile_listening_to">Đang nghe</string>
+    <string name="profile_recent_empty">Các bài hát bạn nghe sẽ hiển thị ở đây.</string>
+    <string name="profile_your_playlists">Danh sách phát của bạn</string>
+    <string name="profile_top_artists">Nghệ sĩ nghe nhiều</string>
+    <string name="profile_top_artists_empty">Những nghệ sĩ bạn nghe nhiều nhất sẽ xuất hiện ở đây.</string>
+</resources>

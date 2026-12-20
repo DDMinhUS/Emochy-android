@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="cipher_status_not_loaded">Chưa tải</string>
+    <string name="cipher_status_stale">Đã cũ - sẽ làm mới trong lần phát tiếp theo</string>
+    <string name="cipher_status_ready">Sẵn sàng</string>
+    <string name="cipher_card_description">YouTube ký các URL luồng phát của mình bằng một script trình phát thay đổi định kỳ. Emochy lưu đệm script đó và tự động tải lại khi cần.</string>
+    <string name="cipher_player_id">ID trình phát</string>
+    <string name="cipher_last_updated">Cập nhật lần cuối</string>
+    <string name="cipher_script_size">Kích thước script</string>
+    <string name="cipher_next_refresh">Lần làm mới tiếp theo</string>
+    <string name="cipher_due_now">Đến hạn ngay bây giờ</string>
+    <string name="cipher_in_duration">sau %1$s</string>
+    <string name="cipher_rate_limited">Bị giới hạn tần suất - thử lại sau %1$s</string>
+    <plurals name="cipher_manual_refreshes_left">
+        <item quantity="other">Còn lại %1$d lượt làm mới thủ công</item>
+    </plurals>
+    <string name="cipher_updated_to_player">Đã cập nhật lên trình phát %1$s</string>
+    <string name="cipher_refresh_failed">Làm mới thất bại - kiểm tra kết nối mạng và thử lại</string>
+    <string name="cipher_cache_cleared_msg">Đã xóa script trình phát trong bộ nhớ đệm</string>
+    <string name="discord_login_disclaimer">Mở trang đăng nhập chính thức của Discord trong trình duyệt. Mật khẩu của bạn được bảo mật bởi Discord.</string>
+    </resources>

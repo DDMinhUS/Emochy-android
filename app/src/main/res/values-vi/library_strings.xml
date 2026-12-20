@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="lib_songs_subtitle">Tất cả bài hát trong thư viện của bạn được liệt kê ở đây.</string>
+    <string name="lib_recent_title">Đã thêm</string>
+    <string name="lib_recent_subtitle">Gần đây</string>
+    <string name="lib_cached_empty">Chưa có gì được lưu đệm. Các bài bạn phát sẽ hiện ở đây.</string>
+    <string name="lib_manage_local_pill">Quản lý nhạc trên máy</string>
+    </resources>
