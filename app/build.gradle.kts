@@ -307,6 +307,12 @@ extensions.configure<ApplicationExtension> {
         jvmToolchain(21)
         compilerOptions {
             freeCompilerArgs.add("-Xannotation-default-target=param-property")
+            // The very large Compose methods can stall Kotlin's redundant-null-check
+            // bytecode pass. Nightly builds can skip that optional pass; ART still
+            // performs its normal device optimizations.
+            if (providers.gradleProperty("emochyFastCompile").orNull == "true") {
+                freeCompilerArgs.add("-Xno-optimize")
+            }
             jvmTarget.set(JvmTarget.JVM_21)
         }
     }
