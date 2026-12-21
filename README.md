@@ -22,3 +22,7 @@ Derived from Mochy Music by realidkroo and contributors, ViviMusic and Metrolist
 - Mã nguồn tương ứng là commit gắn với tag. Tham số tái tạo version và checksum nằm trong Release/`release-info-*.json`. Build Fast là bản không debuggable, không chạy R8, có thể lớn hơn APK cũ.
 
 Kiểm tra bộ cấp phiên bản: `python -m unittest discover -s scripts -v`.
+
+Nếu chỉ bước ký/phát hành lỗi sau khi build thành công, có thể **Run workflow** với `reuse_run` là ID lần chạy gốc trong vòng 1 ngày. CI xác minh repo, commit và kế hoạch version rồi ký/phát hành lại đúng APK đó. Nếu đã sửa workflow sau lần build gốc, GitHub có thể yêu cầu người có quyền tạo trước bản nháp Release/tag tại commit cũ; trợ lý có thể làm bằng quyền GitHub được cho phép. Push app thông thường dùng commit hiện tại và token tự động của GitHub, không cần token cá nhân lưu trong CI.
+
+Lần đầu đã xác minh: [hai job build](https://github.com/DDMinhUS/Emochy-android/actions/runs/50721637381) thành công; sau khi sửa cách đọc chứng thư SDK 37, [ký và phát hành](https://github.com/DDMinhUS/Emochy-android/actions/runs/50723755058) thành công từ cùng các artifact đó. APK 10.4.2/10.4.2.1 giữ mã nguồn commit `19bb2e43eb3521b51a6b3d932496af870ca58192`.

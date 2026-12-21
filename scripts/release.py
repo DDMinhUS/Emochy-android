@@ -81,7 +81,10 @@ def prepare(channel):
 
 
 def gh(*args):
-    return subprocess.run(["gh", *args], check=True, text=True, capture_output=True).stdout
+    result = subprocess.run(["gh", *args], text=True, capture_output=True)
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip() or "GitHub CLI request failed")
+    return result.stdout
 
 
 def recover(run_id):
