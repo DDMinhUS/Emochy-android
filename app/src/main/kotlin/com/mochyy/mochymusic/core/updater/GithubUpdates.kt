@@ -17,9 +17,10 @@ const val GithubRepo = "Emochy-android"
 
 const val GithubProfileUrl = "https://github.com/$GithubOwner"
 const val GithubRepoUrl = "https://github.com/$GithubOwner/$GithubRepo"
-const val InstagramUrl = "https://www.instagram.com/furfurrfoxx/"
+const val WebsiteUrl = "https://emochy.vercel.app"
+const val InstagramUrl = WebsiteUrl
 // Threads names follow the Instagram one
-const val ThreadsUrl = "https://www.threads.net/@furfurrfoxx"
+const val ThreadsUrl = GithubProfileUrl
 // dev spaces hides the discord row while this is blank
 const val DiscordUrl = "https://discord.gg/e9nMtByPFu"
 

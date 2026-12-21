@@ -3,11 +3,13 @@
 Emu maintains this Vietnamese edition. Stable and Nightly are now both built from this source by GitHub Actions, retaining the app's existing Compose UI. The historical Stable 10.4.1 was repackaged from 10.4.0; install the new source-built Stable once to migrate its old download allowlist to the Emochy update feed.
 
 - App ID: `com.emu.emochy`, installed alongside the original Mochy.
-- Website and help: https://emochy-emu.workspace-246577.chatgpt.site
+- Website and help: https://emochy.vercel.app
 - Releases and update feed: this repository. Stable and Nightly are channels of the same app; they replace each other. Back up before trying Nightly.
 - Source build: JDK 21 + Android SDK 37, then `./gradlew :app:assembleArm64FossFast`. The build uses no upstream private credentials.
 
 Derived from Mochy Music by realidkroo and contributors, ViviMusic and Metrolist. GPL-3.0; original notices are retained in NOTICE, README.upstream.md and app/src/main/assets/licenses. AI assisted the customization. APK structure/signature checks are documented with releases; device playback tests require a connected phone.
+
+The original animated Compose About/support/developer cards are restored for Emu, with the DDMinhUS repositories, Vercel website and Emochy community. The license viewer retains the original notices of reused code. Developer issues and changelog requests use only the Emochy repository. Update prompts reject the installed version, clear obsolete reminders and display the runtime package name. CI runs focused update-policy tests for both Stable and Nightly, including owned APK URLs, blocked foreign/insecure URLs, identity and numeric version comparison.
 
 ## Phát hành tự động
 

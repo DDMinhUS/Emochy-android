@@ -160,6 +160,8 @@ object DevSpaceRepository {
             for (i in 0 until arr.length()) {
                 val o = arr.getJSONObject(i)
                 if (o.has("pull_request")) continue
+                // Only issues belonging to this edition may enter the visible cache.
+                if (!o.optString("html_url").startsWith("https://github.com/$Repo/issues/", ignoreCase = true)) continue
                 val labels = o.optJSONArray("labels")?.let { l -> (0 until l.length()).map { l.getJSONObject(it).optString("name") } }.orEmpty()
                 add(
                     DevIssue(

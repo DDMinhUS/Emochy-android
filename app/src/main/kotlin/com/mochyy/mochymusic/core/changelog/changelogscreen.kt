@@ -212,7 +212,7 @@ fun ChangelogScreen(
         isFetchingOldReleases = true
         coroutineScope.launch(Dispatchers.IO) {
             try {
-                val releasesUrl = URL("https://api.github.com/repos/realidkroo/Mochy-Music/releases")
+                val releasesUrl = URL("https://api.github.com/repos/DDMinhUS/Emochy-android/releases")
                 val connection = releasesUrl.openConnection() as HttpURLConnection
                 connection.setRequestProperty("User-Agent", "Mochy-Changelog-App")
                 connection.setRequestProperty("Accept", "application/vnd.github+json")

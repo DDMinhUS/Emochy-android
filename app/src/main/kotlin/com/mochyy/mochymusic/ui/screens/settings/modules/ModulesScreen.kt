@@ -73,7 +73,7 @@ const val ModuleRoutePattern = "module/{id}"
 fun moduleRoute(id: String) = "module/${android.net.Uri.encode(id)}"
 
 /** how to make a module, the guide on mochy's wiki */
-const val ModuleDocsUrl = "https://emochy-emu.workspace-246577.chatgpt.site/wiki/#modules-types"
+const val ModuleDocsUrl = "https://emochy.vercel.app/wiki/#modules-types"
 
 private val HubTileColor = Color(0xFF1A1A1D)
 

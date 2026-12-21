@@ -42,6 +42,10 @@ private const val NotificationId = 1001
 
 /** call after a launch-time check found release newer than what's installed, posts a notification if one of its three reminders is due */
 fun maybeNotifyUpdate(context: Context, release: GithubRelease, now: Long = System.currentTimeMillis()) {
+    if (!isNewerThanInstalled(release.version)) {
+        dismissUpdateNotifications(context)
+        return
+    }
     val prefs = context.getSharedPreferences(PrefsName, Context.MODE_PRIVATE)
     val releaseKey = release.tag.ifBlank { release.version }
 
@@ -67,6 +71,12 @@ fun maybeNotifyUpdate(context: Context, release: GithubRelease, now: Long = Syst
         // jump to however many are due, so missed reminders don't fire one per launch
         .putInt(KeyPosted, due)
         .apply()
+}
+
+/** Remove reminders left by the previous installed version after an upgrade. */
+fun dismissUpdateNotifications(context: Context) {
+    NotificationManagerCompat.from(context).cancel(NotificationId)
+    context.getSharedPreferences(PrefsName, Context.MODE_PRIVATE).edit().clear().apply()
 }
 
 private fun postNotification(context: Context, release: GithubRelease): Boolean {

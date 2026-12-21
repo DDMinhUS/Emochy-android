@@ -104,6 +104,6 @@ internal data class ServerError(val error: String = "server")
 
 object SocialServer {
     /** mochy's own server; its pages live on the same address */
-    const val Official = "https://emochy-emu.workspace-246577.chatgpt.site"
+    const val Official = "https://emochy.vercel.app"
     const val Base = "/l2g"
 }

@@ -3,13 +3,13 @@
     <!-- About Sheet -->
     <string name="about_app">About app</string>
     <string name="about_mochy_music_version">Emochy | %1$s</string>
-    <string name="about_app_description">Emochy Music is a music app but\nkinda cool.</string>
+    <string name="about_app_description">Emochy do Emu tùy chỉnh và duy trì. Website: emochy.vercel.app. Mã nguồn và báo lỗi: github.com/DDMinhUS.</string>
     <string name="about_actions">Actions</string>
     <string name="about_support_me">Support me please :3 \u2192</string>
-    <string name="about_github">Emochy Music github \u2192</string>
-    <string name="about_meet_lead_dev">Meet the lead dev</string>
-    <string name="about_we_wont_exist">We wont exist without these guys</string>
-    <string name="about_and_more">And more \u2192</string>
+    <string name="about_github">GitHub Emochy Android →</string>
+    <string name="about_meet_lead_dev">Nhà phát triển</string>
+    <string name="about_we_wont_exist">Dự án của Emu</string>
+    <string name="about_and_more">Website và GitHub của Emu →</string>
     <string name="about_license">License</string>
     <string name="about_more_license">More about license</string>
     <string name="about_license_offline_title">GNU General Public License v3.0</string>
@@ -112,12 +112,12 @@
     <!-- Donate Sheet -->
     <string name="donate_dismiss_button">what no i dont want to</string>
     <string name="donate_thank_you_title">Arigatou! :3</string>
-    <string name="donate_subtitle">Here’s a way to support and donate to us!</string>
-    <string name="donate_kofi">Support us on Ko-fi</string>
-    <string name="donate_sociabuzz">Support us on SociaBuzz</string>
-    <string name="donate_sociabuzz_desc">Recommended for some SEA and LATAM countries</string>
-    <string name="donate_buymeacoffee">Support us on Buy Me a Coffee</string>
-    <string name="donate_note">your donation, no matter how small it is, will always be very very useful for us :3</string>
+    <string name="donate_subtitle">Theo dõi, góp ý và đồng hành cùng Emu tại các kênh chính thức dưới đây.</string>
+    <string name="donate_kofi">Trang web Emochy</string>
+    <string name="donate_sociabuzz">GitHub của Emu</string>
+    <string name="donate_sociabuzz_desc">Mã nguồn, bản phát hành và đóng góp cho Emochy</string>
+    <string name="donate_buymeacoffee">Cộng đồng Discord Emochy</string>
+    <string name="donate_note">Cảm ơn bạn đã sử dụng Emochy và đồng hành cùng Emu.</string>
 
     <!-- Album Screen -->
     <string name="album_more_by_artist">More by %1$s</string>

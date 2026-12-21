@@ -73,7 +73,7 @@ object SocialRoutes {
     const val Profile = "social_profile/{handle}"
     const val Edit = "social_profile_edit"
     const val People = "social_people/{handle}/{list}"
-    const val PrivacyUrl = "https://emochy-emu.workspace-246577.chatgpt.site/privacy.html"
+    const val PrivacyUrl = "https://emochy.vercel.app/privacy.html"
     const val OfficialReleasesUrl = "https://github.com/DDMinhUS/Emochy-android/releases"
 
     fun profile(handle: String) = "social_profile/${Uri.encode(handle)}"

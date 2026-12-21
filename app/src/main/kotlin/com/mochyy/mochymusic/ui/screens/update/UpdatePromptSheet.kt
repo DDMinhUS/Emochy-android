@@ -68,6 +68,12 @@ fun UpdatePromptSheet(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
+    // A cached Available state must never re-offer the version already installed.
+    if (!com.mochyy.mochymusic.core.updater.isNewerThanInstalled(release.version)) {
+        androidx.compose.runtime.LaunchedEffect(release.version) { onDismiss() }
+        return
+    }
+
     var downloading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     val progress = remember { mutableFloatStateOf(0f) }
@@ -182,7 +188,7 @@ fun UpdatePromptSheet(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = release.apkName ?: "mochy.apk",
+                        text = release.apkName ?: "Emochy.apk",
                         color = Color.White,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
@@ -190,7 +196,7 @@ fun UpdatePromptSheet(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = "${BuildConfig.APPLICATION_ID} · ${formatBytes(release.apkSizeBytes)}",
+                        text = "${context.packageName} · ${formatBytes(release.apkSizeBytes)}",
                         color = Color(0xFF9A9A9A),
                         fontSize = 11.sp,
                         maxLines = 1,

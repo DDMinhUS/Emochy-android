@@ -82,7 +82,7 @@ jobs:
           NIGHTLY: ${{ matrix.nightly }}
         run: |
           chmod +x gradlew
-          ./gradlew :app:compileArm64FossDebugKotlin :app:assembleArm64FossFast --no-configuration-cache --max-workers=1 -PemochyFastCompile=true -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.jvmargs="-Xmx6g -XX:+UseParallelGC" -PemochyVersionName="$VERSION_NAME" -PemochyVersionCode="$VERSION_CODE" -Pnightly="$NIGHTLY" --console=plain
+          ./gradlew :app:compileArm64FossDebugKotlin :app:testArm64FossFastUnitTest --tests com.mochyy.mochymusic.core.updater.EmochyUpdateTest :app:assembleArm64FossFast --no-configuration-cache --max-workers=1 -PemochyFastCompile=true -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.jvmargs="-Xmx6g -XX:+UseParallelGC" -PemochyVersionName="$VERSION_NAME" -PemochyVersionCode="$VERSION_CODE" -Pnightly="$NIGHTLY" --console=plain
           mkdir -p unsigned
           cp app/build/outputs/apk/arm64Foss/fast/*.apk "unsigned/Emochy-$VERSION_NAME-${{ matrix.channel }}-arm64.apk"
       - uses: actions/upload-artifact@v4

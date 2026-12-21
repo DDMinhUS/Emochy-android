@@ -566,6 +566,8 @@ class MainActivity : ComponentActivity() {
                 if (release != null && isAvailable && getUpdateNotificationsSetting(context)) {
                     // At most three reminders per release (now, +2 weeks, +3 months).
                     com.mochyy.mochymusic.ui.screens.update.maybeNotifyUpdate(context, release)
+                } else if (!isAvailable) {
+                    com.mochyy.mochymusic.ui.screens.update.dismissUpdateNotifications(context)
                 }
             }
         }
@@ -1970,7 +1972,7 @@ private fun HomeUpdatePrompt(navController: NavHostController) {
     val release = (updateState as? com.mochyy.mochymusic.core.updater.UpdateState.Available)?.release
     val snoozeExpired = System.currentTimeMillis() - snoozedAt > UpdateSnoozeWindowMillis
 
-    if (release != null && snoozeExpired && !dismissed) {
+    if (release != null && com.mochyy.mochymusic.core.updater.isNewerThanInstalled(release.version) && snoozeExpired && !dismissed) {
         com.mochyy.mochymusic.ui.screens.update.UpdatePromptSheet(
             release = release,
             userName = userName,

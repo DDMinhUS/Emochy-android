@@ -112,113 +112,25 @@ private data class ContributorEntry(
     val profileUrl: String,
 )
 
-private val LeadDevs =
-    listOf(
-        LeadDevEntry(
-            name = "Roo",
-            githubUser = "realidkroo",
-            devSpaceIndex = 0,
-            fallbackAvatar = R.drawable.frame_51_3,
-        ),
-        LeadDevEntry(
-            name = "key",
-            githubUser = "realkeichi",
-            devSpaceIndex = 1,
-            fallbackAvatar = R.drawable.dev_keycii,
-        ),
-    )
+private val LeadDevs = listOf(
+    LeadDevEntry("Emu", "DDMinhUS", 0, R.drawable.ic_mochy_mark),
+)
 
-private val BaseCredits =
-    listOf(
-        CreditEntry(
-            name = "vivizzz007",
-            subtitle = "Vivimusic dev, The base of this app",
-            githubUser = "vivizzz007",
-            url = "https://github.com/vivizzz007/vivi-music",
-        ),
-        CreditEntry(
-            name = "Mostafa Alagamy",
-            subtitle = "Metrolist dev, The base of vivmusic too",
-            githubUser = "mostafaalagamy",
-            url = "https://github.com/mostafaalagamy/Metrolist",
-        ),
-    )
+private val BaseCredits = listOf(
+    CreditEntry("Emochy Android", "Emu · ứng dụng Android", "DDMinhUS", "https://github.com/DDMinhUS/Emochy-android"),
+    CreditEntry("Emochy Desktop", "Emu · ứng dụng Windows", "DDMinhUS", "https://github.com/DDMinhUS/Emochy-Desktop"),
+)
 
-private val MoreCredits =
-    listOf(
-        CreditEntry(
-            name = "maxrave-dev",
-            subtitle = "SimpMusic Â· lyrics API provider",
-            githubUser = "maxrave-dev",
-            url = "https://github.com/maxrave-dev/SimpMusic",
-        ),
-        CreditEntry(
-            name = "Rukamori",
-            subtitle = "ArchiveTune Â· design & architecture inspiration",
-            githubUser = "rukamori",
-            url = "https://github.com/rukamori/ArchiveTune",
-        ),
-        CreditEntry(
-            name = "fast4x",
-            subtitle = "RiMusic Â· YouTube Music InnerTube service wrapper",
-            githubUser = "fast4x",
-            url = "https://github.com/fast4x/RiMusic",
-        ),
-        CreditEntry(
-            name = "tranxuanthang",
-            subtitle = "LRCLIB Â· synchronized LRC lyrics provider",
-            githubUser = "tranxuanthang",
-            url = "https://github.com/tranxuanthang/lrclib",
-        ),
-        CreditEntry(
-            name = "monochrome-music",
-            subtitle = "Monochrome Music Â· lossless FLAC streams",
-            githubUser = "monochrome-music",
-            url = "https://github.com/monochrome-music/monochrome",
-        ),
-        CreditEntry(
-            name = "Jaakko Pasanen",
-            subtitle = "AutoEq Â· headphone equalizer database",
-            githubUser = "jaakkopasanen",
-            url = "https://github.com/jaakkopasanen/AutoEq",
-        ),
-        CreditEntry(
-            name = "Ibra Al Tabian",
-            subtitle = "LyricsPlus Â· open source lyrics server",
-            githubUser = "ibratabian17",
-            url = "https://github.com/ibratabian17/LyricsPlus",
-        ),
-        CreditEntry(
-            name = "Boidushya",
-            subtitle = "Better Lyrics API Â· synced syllable lyrics",
-            githubUser = "boidushya",
-            url = "https://github.com/better-lyrics/api",
-        ),
-        CreditEntry(
-            name = "James Fung",
-            subtitle = "JamesDSP Â· Liveprog's EEL2 engine and the Progenitor reverb",
-            githubUser = "james34602",
-            url = "https://github.com/james34602/JamesDSPManager",
-        ),
-        CreditEntry(
-            name = "Tim Schneeberger",
-            subtitle = "JDSP4Linux & RootlessJamesDSP Â· Liveprog scripts and knobs",
-            githubUser = "ThePBone",
-            url = "https://github.com/Audio4Linux/JDSP4Linux",
-        ),
-        CreditEntry(
-            name = "tryptz",
-            subtitle = "Tryptify Â· mixer, FX chain, decay graph & USB DAC inspiration",
-            githubUser = "tryptz",
-            url = "https://github.com/tryptz/Tryptify",
-        ),
-    )
+private val MoreCredits = listOf(
+    CreditEntry("Emochy Website", "Emu · trang web và tài liệu", "DDMinhUS", "https://emochy.vercel.app"),
+    CreditEntry("GitHub của Emu", "DDMinhUS", "DDMinhUS", "https://github.com/DDMinhUS"),
+)
 
 private val Licenses =
     listOf(
         LicenseEntry(
             tag = "GPL-3.0 Â· Offline",
-            title = "Mochy Music Â· GNU General Public License v3.0",
+            title = "Emochy · GNU General Public License v3.0",
             subtitle = "Free and open source software, full license bundled offline",
             url = "$GithubRepoUrl/blob/main/LICENSE",
             assetPath = Gpl3Asset,
@@ -370,72 +282,11 @@ private val Licenses =
         ),
     )
 
-//  this guy promote the app
-private val ExtraContributors =
-    listOf(
-        ContributorEntry(
-            login = "swtstvn",
-            avatarUrl = githubAvatarUrl("swtstvn"),
-            profileUrl = "https://github.com/swtstvn",
-        ),
-    )
-
-private val FallbackContributors =
-    listOf(
-        ContributorEntry(
-            login = "realidkroo",
-            avatarUrl = githubAvatarUrl("realidkroo"),
-            profileUrl = "https://github.com/realidkroo",
-        ),
-        ContributorEntry(
-            login = "realkeichi",
-            avatarUrl = githubAvatarUrl("realkeichi"),
-            profileUrl = "https://github.com/realkeichi",
-        ),
-    ) + ExtraContributors
-
-// kept in memory for the session so reopening the about sheet never hits github twice
-@Volatile
-private var cachedContributors: List<ContributorEntry>? = null
-
-// github redirects username.png straight to the user's current avatar without counting against the api rate limit
 private fun githubAvatarUrl(githubUser: String): String = "https://github.com/$githubUser.png?size=160"
 
-private suspend fun fetchContributors(): List<ContributorEntry> {
-    cachedContributors?.let { return it }
-    return withContext(Dispatchers.IO) {
-        runCatching {
-            val url = URL("https://api.github.com/repos/$GithubOwner/$GithubRepo/contributors?per_page=30")
-            val conn =
-                (url.openConnection() as HttpURLConnection).apply {
-                    connectTimeout = 8_000
-                    readTimeout = 8_000
-                    setRequestProperty("Accept", "application/vnd.github+json")
-                    setRequestProperty("User-Agent", "mochy-android")
-                }
-            try {
-                val arr = JSONArray(conn.inputStream.bufferedReader().use { it.readText() })
-                buildList {
-                    for (i in 0 until arr.length()) {
-                        val obj = arr.getJSONObject(i)
-                        val type = obj.optString("type", "User")
-                        if (type.equals("Bot", ignoreCase = true)) continue
-                        val login = obj.optString("login").takeIf { it.isNotBlank() } ?: continue
-                        if (login.endsWith("[bot]", ignoreCase = true)) continue
-                        val avatar = obj.optString("avatar_url").ifBlank { githubAvatarUrl(login) }
-                        val html = obj.optString("html_url").ifBlank { "https://github.com/$login" }
-                        add(ContributorEntry(login = login, avatarUrl = avatar, profileUrl = html))
-                    }
-                }.ifEmpty { FallbackContributors }
-                    .plus(ExtraContributors)
-                    .distinctBy { it.login.lowercase() }
-                    .also { cachedContributors = it }
-            } finally {
-                conn.disconnect()
-            }
-        }.getOrDefault(FallbackContributors)
-    }
-}
+private val FallbackContributors = listOf(
+    ContributorEntry("Emu", githubAvatarUrl("DDMinhUS"), "https://github.com/DDMinhUS"),
+)
 
 fun PopupSheetState.showAboutSheet(onOpenDevSpace: (Int) -> Unit = {}) {
     val popup = this
@@ -479,6 +330,7 @@ private fun ColumnScope.AboutSheetContent(
     val installed = shortVersion(BuildConfig.VERSION_NAME)
     val scrollState = rememberScrollState()
     val ringScrollRangePx = with(LocalDensity.current) { 180.dp.toPx() }
+    val contributors = FallbackContributors
 
     // the page starts under the sheet's handle now, so the ring and the first row sit that much lower
     val room = sheetHandleRoom()
@@ -570,10 +422,124 @@ private fun ColumnScope.AboutSheetContent(
             }
 
             Spacer(Modifier.height(18.dp))
-            AboutCardButton(
-                text = "Giấy phép và thông tin pháp lý",
-                onClick = { popup.showLicenseSheet() },
+            SectionHeader(stringResource(R.string.about_actions))
+            Spacer(Modifier.height(8.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                AboutPillRow(text = "Trang web Emochy", onClick = { context.openUrl(com.mochyy.mochymusic.core.updater.WebsiteUrl) })
+                AboutPillRow(text = "Cộng đồng Emochy", onClick = { context.openUrl(com.mochyy.mochymusic.core.updater.DiscordUrl) })
+                AboutPillRow(
+                    text = stringResource(R.string.about_support_me),
+                    onClick = { popup.showSupportSheet() },
+                )
+                AboutPillRow(
+                    text = stringResource(R.string.about_github),
+                    onClick = { context.openUrl(GithubRepoUrl) },
+                )
+            }
+
+            Spacer(Modifier.height(18.dp))
+            SectionHeader(stringResource(R.string.about_meet_lead_dev))
+            Spacer(Modifier.height(8.dp))
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(MenuRowSurface)
+                        .padding(vertical = 6.dp),
+            ) {
+                LeadDevs.forEach { dev ->
+                    PersonRow(
+                        name = dev.name,
+                        subtitle = null,
+                        avatarUrl = githubAvatarUrl(dev.githubUser),
+                        fallbackRes = dev.fallbackAvatar,
+                        showArrow = true,
+                        onClick = { onOpenDevSpace(dev.devSpaceIndex) },
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(18.dp))
+            SectionHeader(stringResource(R.string.about_we_wont_exist))
+            Spacer(Modifier.height(8.dp))
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(MenuRowSurface)
+                        .padding(vertical = 6.dp),
+            ) {
+                BaseCredits.forEach { credit ->
+                    PersonRow(
+                        name = credit.name,
+                        subtitle = credit.subtitle,
+                        avatarUrl = githubAvatarUrl(credit.githubUser),
+                        showArrow = false,
+                        onClick = { context.openUrl(credit.url) },
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(8.dp))
+            AndMoreRow(
+                avatars = remember { MoreCredits.take(3).map { githubAvatarUrl(it.githubUser) } },
+                onClick = { popup.showCreditsSheet() },
             )
+
+            Spacer(Modifier.height(18.dp))
+            SectionHeader(stringResource(R.string.about_license))
+            Spacer(Modifier.height(8.dp))
+            val offlineGplTitle = stringResource(R.string.about_license_offline_title)
+            val offlineGplEntry =
+                LicenseEntry(
+                    tag = "GPL-3.0",
+                    title = offlineGplTitle,
+                    subtitle = stringResource(R.string.about_license_offline_subtitle),
+                    url = "$GithubRepoUrl/blob/main/LICENSE",
+                    assetPath = Gpl3Asset,
+                )
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LicenseCard(
+                    entry = offlineGplEntry,
+                    onClick = {
+                        popup.showLicenseTextSheet(
+                            tag = offlineGplEntry.tag,
+                            title = offlineGplTitle,
+                            assetPath = Gpl3Asset,
+                            url = offlineGplEntry.url,
+                        )
+                    },
+                )
+                AboutCardButton(
+                    text = stringResource(R.string.about_more_license),
+                    onClick = { popup.showLicenseSheet() },
+                )
+            }
+
+            Spacer(Modifier.height(18.dp))
+            SectionHeader(stringResource(R.string.about_cool_contributors))
+            Spacer(Modifier.height(8.dp))
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(MenuRowSurface)
+                        .padding(vertical = 6.dp),
+            ) {
+                contributors.forEach { contributor ->
+                    PersonRow(
+                        name = contributor.login,
+                        subtitle = null,
+                        avatarUrl = contributor.avatarUrl,
+                        showArrow = false,
+                        onClick = { context.openUrl(contributor.profileUrl) },
+                    )
+                }
+            }
+            Spacer(Modifier.height(8.dp))
         }
     }
 }

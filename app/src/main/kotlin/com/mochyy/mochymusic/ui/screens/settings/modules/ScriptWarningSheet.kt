@@ -44,7 +44,7 @@ private val BlockAccent = Color(0xFFFF6B63)
 private val BlockDiamond = Color(0xFFC56C6C)
 private val BlockFill = Color(0x26FF453A)
 private val WarningCardShape by squarable { RoundedCornerShape(20.dp) }
-private const val MochyDevUrl = "https://emochy-emu.workspace-246577.chatgpt.site"
+private const val MochyDevUrl = "https://emochy.vercel.app"
 
 // pops up before running or adding a script / code module so nobody installs sketchy stuff blind
 internal fun PopupSheetState.showScriptWarningSheet(

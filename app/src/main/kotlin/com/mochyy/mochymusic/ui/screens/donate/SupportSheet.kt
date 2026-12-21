@@ -38,7 +38,10 @@ private const val BandEndsOnCharacter = 0.53f
 
 /** shows the support sheet, donate us! pushes the donate sheet on top of it */
 fun PopupSheetState.showSupportSheet() {
-    showAboutSheet()
+    val popup = this
+    show(fullBleed = true, topFade = false, buttonBar = { SupportButtons(popup) }) {
+        SupportSheetContent()
+    }
 }
 
 @Composable
@@ -105,8 +108,8 @@ private fun SupportButtons(popup: PopupSheetState) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             DonatePillButton(
-                text = stringResource(R.string.supplemental_support_donate),
-                onClick = { popup.showDonateSheet() },
+                text = "Website và cộng đồng",
+                onClick = { context.openUrl("https://emochy.vercel.app/#community") },
                 modifier = Modifier.weight(1f),
             )
             DonatePillButton(

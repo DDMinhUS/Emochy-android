@@ -74,6 +74,7 @@ def get_releases():
 def prepare(channel):
     source = re.search(r'versionName = .*?: "([\d.]+)"', (ROOT / "app/build.gradle.kts").read_text()).group(1)
     plan = make_plan(get_releases(), source, channel, os.environ["GITHUB_SHA"], os.environ["GITHUB_RUN_ID"])
+    plan["change_summary"] = subprocess.check_output(["git", "log", "-1", "--format=%s"], text=True).strip()
     Path("release-plan.json").write_text(json.dumps(plan, indent=2) + "\n")
     with open(os.environ["GITHUB_OUTPUT"], "a") as output:
         output.write("matrix=" + json.dumps({"include": plan["include"]}, separators=(",", ":")) + "\n")
@@ -139,13 +140,14 @@ def publish():
         sums.write_text(f"{digest}  {apk.name}\n")
         notes = destination / f"notes-{entry['channel']}.md"
         notes.write_text(
-            f"Emochy {entry['version']} • Emu • {entry['channel'].title()} (Android arm64).\n\n"
-            f"Tự động build từ mã nguồn `{plan['source_commit']}`, ký bằng khóa Emu hiện có. "
-            "Cập nhật giữ nguyên dữ liệu; Android yêu cầu bạn xác nhận cài đặt.\n\n"
-            "Bản fork do Emu tùy chỉnh và duy trì, dựa trên Mochy Music của realidkroo và các cộng tác viên (GPL-3.0). "
-            "Giấy phép và ghi nhận nguồn gốc được giữ trong mã nguồn/ứng dụng. Có hỗ trợ lập trình bằng AI.\n\n"
-            f"Tái tạo: `-PemochyVersionName={entry['version']} -PemochyVersionCode={entry['code']} "
-            f"-Pnightly={str(entry['nightly']).lower()} -PemochyFastCompile=true`.\n\n{plan['marker']}\n")
+            f"Emochy {entry['version']} • Emu • {entry['channel'].title()}\n\n"
+            "Emochy do Emu tùy chỉnh và duy trì.\n\n"
+            f"{plan.get('change_summary', 'Cập nhật Emochy.')}\n\n"
+            "Cài đè bằng cùng khóa Emu để giữ dữ liệu. Android yêu cầu bạn xác nhận cài đặt.\n\n"
+            "[Website Emochy](https://emochy.vercel.app) · "
+            "[GitHub của Emu](https://github.com/DDMinhUS/Emochy-android) · "
+            "[Giấy phép và nguồn gốc](https://emochy.vercel.app/legal.html)\n\n"
+            f"Thông tin bản build và checksum nằm trong các tệp đính kèm.\n\n{plan['marker']}\n")
         found = subprocess.run(["gh", "release", "view", entry["tag"], "--json", "body,targetCommitish,isDraft"],
                                text=True, capture_output=True)
         if found.returncode == 0:

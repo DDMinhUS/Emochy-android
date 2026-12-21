@@ -81,7 +81,7 @@ import kotlinx.coroutines.launch
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 internal val ProblemColor = Color(0xFFFF8A80)
-private const val ModulesTroubleUrl = "https://emochy-emu.workspace-246577.chatgpt.site/wiki/#modules-trouble"
+private const val ModulesTroubleUrl = "https://emochy.vercel.app/wiki/#modules-trouble"
 
 // android file pickers have no mime type for custom .mochypck files, so accept all files and check magic bytes on open
 internal val ZipTypes = arrayOf("*/*")

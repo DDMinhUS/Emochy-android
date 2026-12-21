@@ -48,9 +48,9 @@ import com.mochyy.mochymusic.ui.screens.update.openUrl
 import com.mochyy.mochymusic.ui.component.sheetHandleRoom
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 
-const val KofiUrl = "https://ko-fi.com/realidkroo"
-const val SocialBuzzUrl = "https://sociabuzz.com/realidkroo/tribe"
-const val BuyMeACoffeeUrl = "https://buymeacoffee.com/realkeichii"
+const val KofiUrl = "https://emochy.vercel.app"
+const val SocialBuzzUrl = "https://github.com/DDMinhUS"
+const val BuyMeACoffeeUrl = "https://discord.gg/e9nMtByPFu"
 
 // the title tucks up over her faded bottom by this much, like the mock
 private val TitleOverlap = 18.dp
@@ -76,7 +76,7 @@ private fun DonateSheetContent() {
         val room = sheetHandleRoom()
 
         VersionRing(
-            text = "MOCHY MUSIC",
+            text = "EMOCHY · EMU",
             modifier =
                 Modifier
                     .align(Alignment.TopEnd)
@@ -129,7 +129,7 @@ private fun DonateSheetContent() {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 DonateLinkRow(
                     title = stringResource(R.string.donate_kofi),
-                    icon = R.drawable.ic_kofi,
+                    icon = R.drawable.link,
                     iconSize = 22.dp,
                     onClick = { context.openUrl(KofiUrl) },
                 )
@@ -143,7 +143,7 @@ private fun DonateSheetContent() {
                 )
                 DonateLinkRow(
                     title = stringResource(R.string.donate_buymeacoffee),
-                    icon = R.drawable.ic_bmc_logo,
+                    icon = R.drawable.discord,
                     iconSize = 20.dp,
                     onClick = { context.openUrl(BuyMeACoffeeUrl) },
                 )

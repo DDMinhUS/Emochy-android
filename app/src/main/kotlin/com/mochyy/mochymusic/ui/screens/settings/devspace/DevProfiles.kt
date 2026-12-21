@@ -70,20 +70,15 @@ internal data class DevPerson(
 
 internal val DevPeople = listOf(
     DevPerson(
-        name = "idkroo",
-        bio = "ui ux guy here uhh idk what to write here, pls star the repo",
-        avatar = R.drawable.frame_51_3,
-        takesDonations = true,
+        name = "Emu",
+        bio = "Emu tùy chỉnh và duy trì Emochy. Trang web, mã nguồn và cộng đồng ở các liên kết bên dưới.",
+        avatar = R.drawable.ic_mochy_mark,
+        takesDonations = false,
         socials = listOf(
-            DevSocial("Instagram", InstagramUrl),
-            DevSocial("Discord", DiscordUrl),
-            DevSocial("Threads", ThreadsUrl),
-        ).filter { it.url.isNotBlank() },
-    ),
-    DevPerson(
-        name = "Keycii",
-        bio = "Hi hello hi",
-        avatar = R.drawable.dev_keycii,
+            DevSocial("Trang web Emochy", "https://emochy.vercel.app"),
+            DevSocial("GitHub của Emu", "https://github.com/DDMinhUS"),
+            DevSocial("Discord Emochy", DiscordUrl),
+        ),
     ),
 )
 
@@ -150,7 +145,7 @@ internal fun DevProfilePage(
                     }
                     if (person.socials.isNotEmpty()) {
                         val context = LocalContext.current
-                        SectionTitle("Socials")
+                        SectionTitle("Liên kết của Emu")
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             person.socials.forEach { social ->
                                 DevLinkRow(social.label) { context.openDevUrl(social.url) }
