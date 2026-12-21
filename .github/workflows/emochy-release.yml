@@ -1,0 +1,148 @@
+name: Emochy Android release
+on:
+  push:
+    branches: [main, nightly, dev]
+    paths-ignore: ['**/*.md', 'docs/**', 'fastlane/**']
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Release channel
+        type: choice
+        options: [both, stable, nightly]
+        default: both
+permissions:
+  contents: read
+# Queue pushes; never cancel a build while a version is being signed/published.
+concurrency:
+  group: emochy-android-release
+  queue: max
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_CHANNEL: ${{ inputs.channel || (github.ref_name == 'main' && 'both' || 'nightly') }}
+        run: |
+          python -m unittest discover -s scripts -v
+          python scripts/release.py prepare --channel "$RELEASE_CHANNEL"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-plan
+          path: release-plan.json
+          retention-days: 7
+  build:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          log-accepted-android-sdk-licenses: false
+      - uses: gradle/actions/setup-gradle@v4
+      # The persistent Emu key is NOT available to Gradle/project code.
+      - name: Create disposable build key
+        run: |
+          mkdir -p ~/.android
+          keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Emochy CI Debug,O=Emu,C=VN"
+      - name: Compile and build arm64 from source
+        env:
+          VERSION_NAME: ${{ matrix.version }}
+          VERSION_CODE: ${{ matrix.code }}
+          NIGHTLY: ${{ matrix.nightly }}
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:compileArm64FossDebugKotlin :app:assembleArm64FossFast --no-configuration-cache --max-workers=1 -PemochyFastCompile=true -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.jvmargs="-Xmx6g -XX:+UseParallelGC" -PemochyVersionName="$VERSION_NAME" -PemochyVersionCode="$VERSION_CODE" -Pnightly="$NIGHTLY" --console=plain
+          mkdir -p unsigned
+          cp app/build/outputs/apk/arm64Foss/fast/*.apk "unsigned/Emochy-$VERSION_NAME-${{ matrix.channel }}-arm64.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-${{ matrix.channel }}
+          path: unsigned/*.apk
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: [prepare, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-plan
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: unsigned-*
+          path: unsigned
+          merge-multiple: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          log-accepted-android-sdk-licenses: false
+      - name: Install signing tools
+        run: sdkmanager 'build-tools;37.0.0' > /dev/null
+      - name: Align, sign with Emu, verify identity and version
+        env:
+          EMOCHY_KEYSTORE_BASE64: ${{ secrets.EMOCHY_KEYSTORE_BASE64 }}
+          EMOCHY_KEY_ALIAS: ${{ secrets.EMOCHY_KEY_ALIAS }}
+          EMOCHY_STORE_PASSWORD: ${{ secrets.EMOCHY_STORE_PASSWORD }}
+          EMOCHY_KEY_PASSWORD: ${{ secrets.EMOCHY_KEY_PASSWORD }}
+        # Only SDK tools run with the signing key present; no Gradle/project scripts.
+        run: |
+          set -euo pipefail
+          umask 077
+          keyfile="$RUNNER_TEMP/Emu-release.keystore"
+          trap 'rm -f "$keyfile"' EXIT
+          printf '%s' "$EMOCHY_KEYSTORE_BASE64" | base64 --decode > "$keyfile"
+          test -s "$keyfile"
+          sdk="$ANDROID_HOME/build-tools/37.0.0"
+          mkdir -p signed
+          while IFS=$'\t' read -r file version code; do
+            "$sdk/zipalign" -P 16 -f 4 "unsigned/$file" "$RUNNER_TEMP/aligned.apk"
+            "$sdk/apksigner" sign --ks "$keyfile" --ks-key-alias "$EMOCHY_KEY_ALIAS" --ks-pass env:EMOCHY_STORE_PASSWORD --key-pass env:EMOCHY_KEY_PASSWORD --out "signed/$file" "$RUNNER_TEMP/aligned.apk"
+            "$sdk/apksigner" verify --verbose --print-certs "signed/$file" > "$RUNNER_TEMP/cert.txt"
+            grep -qi 'Signer #1 certificate SHA-256 digest: 27fd29d70542974663d8efc081c0947213fa590c8b00446c50c4874601d5e31f' "$RUNNER_TEMP/cert.txt"
+            "$sdk/zipalign" -c -P 16 4 "signed/$file"
+            "$sdk/aapt" dump badging "signed/$file" > "$RUNNER_TEMP/badging.txt"
+            grep -F "package: name='com.emu.emochy' versionCode='$code' versionName='$version'" "$RUNNER_TEMP/badging.txt"
+            grep -F "native-code: 'arm64-v8a'" "$RUNNER_TEMP/badging.txt"
+            if grep -q 'application-debuggable' "$RUNNER_TEMP/badging.txt"; then exit 1; fi
+            unzip -t "signed/$file" > /dev/null
+          done < <(jq -r '.include[] | [.file,.version,(.code|tostring)] | @tsv' release-plan.json)
+      - name: Publish completed releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/release.py publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Emochy-signed-release
+          path: |
+            signed/*.apk
+            signed/*.json
+            signed/SHA256SUMS*.txt
+          retention-days: 14

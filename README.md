@@ -1,6 +1,6 @@
 # Emochy Android • Emu
 
-Emu maintains this Vietnamese edition. Stable is assembled from the original 10.4.0 arm64 release with the published customization scripts; Nightly is built from the latest application source. Both retain the app's existing Compose UI.
+Emu maintains this Vietnamese edition. Stable and Nightly are now both built from this source by GitHub Actions, retaining the app's existing Compose UI. The historical Stable 10.4.1 was repackaged from 10.4.0; install the new source-built Stable once to migrate its old download allowlist to the Emochy update feed.
 
 - App ID: `com.emu.emochy`, installed alongside the original Mochy.
 - Website and help: https://emochy-emu.workspace-246577.chatgpt.site
@@ -8,3 +8,17 @@ Emu maintains this Vietnamese edition. Stable is assembled from the original 10.
 - Source build: JDK 21 + Android SDK 37, then `./gradlew :app:assembleArm64FossFast`. The build uses no upstream private credentials.
 
 Derived from Mochy Music by realidkroo and contributors, ViviMusic and Metrolist. GPL-3.0; original notices are retained in NOTICE, README.upstream.md and app/src/main/assets/licenses. AI assisted the customization. APK structure/signature checks are documented with releases; device playback tests require a connected phone.
+
+## Phát hành tự động
+
+- Push mã lên `main`: build **Stable và Nightly**. Push `nightly` hoặc `dev`: chỉ Nightly. Thay đổi tài liệu Markdown thuần túy không phát hành app.
+- Mở [Actions → Emochy Android release](https://github.com/DDMinhUS/Emochy-android/actions/workflows/emochy-release.yml) → **Run workflow** để phát hành mà không cần sửa mã; chọn `both`, `stable` hoặc `nightly`.
+- CI tự cấp phiên bản lớn hơn cả hai kênh đã phát hành, truyền version vào Gradle, biên dịch arm64 FOSS, ký lại bằng **khóa Emu hiện có**, kiểm tra gói/chữ ký/version/ZIP/khả năng cài đặt rồi mới công khai Release.
+- Khóa riêng nằm trong Actions Secrets `EMOCHY_KEYSTORE_BASE64`, `EMOCHY_KEY_ALIAS`, `EMOCHY_STORE_PASSWORD`, `EMOCHY_KEY_PASSWORD`. Không commit keystore, mật khẩu hoặc `local.properties`. Giữ bản sao lưu khóa riêng ngoại tuyến; đổi khóa sẽ làm mất khả năng cập nhật bản đã cài.
+- Bước Gradle chỉ có khóa build dùng tạm. Khóa Emu chỉ xuất hiện trong bước ký riêng và được xóa sau đó.
+- Cần bật Actions và cho workflow quyền ghi Contents (workflow đã khai báo). Các job được xếp hàng để tránh trùng phiên bản. Nếu lỗi: xem bước đỏ, sửa rồi **Re-run failed jobs**; không xóa Release đã công bố để tái sử dụng phiên bản.
+- Website tự đọc GitHub Releases; không cần push lại web khi chỉ cập nhật APK. Cache website khoảng 5 phút. App kiểm tra khi mở nếu bật tự kiểm tra; có nút kiểm tra thủ công. Android vẫn yêu cầu người dùng đồng ý cài đặt, không cài ngầm.
+- Stable và Nightly dùng chung `com.emu.emochy`, cùng chứng thư Emu SHA-256 `27fd29d70542974663d8efc081c0947213fa590c8b00446c50c4874601d5e31f`; Nightly mới có thể thay Stable, muốn quay Stable hãy đợi phiên bản Stable cao hơn. Chúng vẫn cài song song được với Mochy gốc.
+- Mã nguồn tương ứng là commit gắn với tag. Tham số tái tạo version và checksum nằm trong Release/`release-info-*.json`. Build Fast là bản không debuggable, không chạy R8, có thể lớn hơn APK cũ.
+
+Kiểm tra bộ cấp phiên bản: `python -m unittest discover -s scripts -v`.

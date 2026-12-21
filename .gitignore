@@ -43,6 +43,10 @@ AGENTS.md
 assetscon/
 apk-generated/
 .build_number
+__pycache__/
+release-plan.json
+unsigned/
+signed/
 
 # Notes & plans
 plan.md

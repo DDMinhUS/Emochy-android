@@ -36,8 +36,9 @@ extensions.configure<ApplicationExtension> {
         applicationId = "com.emu.emochy"
         minSdk = 24
         targetSdk = 37
-        versionCode = 91
-        versionName = "10.4.1.1"
+        // CI allocates increasing versions across Stable and Nightly without committing build counters.
+        versionCode = providers.gradleProperty("emochyVersionCode").orNull?.toInt() ?: 91
+        versionName = providers.gradleProperty("emochyVersionName").orNull ?: "10.4.1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true

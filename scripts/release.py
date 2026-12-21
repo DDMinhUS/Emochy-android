@@ -1,0 +1,138 @@
+"""Allocate and publish Emochy releases. Python stdlib + GitHub CLI; no signing secrets."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import urllib.request
+
+ROOT = Path(__file__).resolve().parents[1]
+CERT = "27fd29d70542974663d8efc081c0947213fa590c8b00446c50c4874601d5e31f"
+
+
+def versions(releases):
+    for release in releases:
+        match = re.fullmatch(r"emochy-(?:nightly-)?(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?", release["tag_name"])
+        if match:
+            yield tuple(map(int, match.groups()[:3]))
+
+
+def increment(base):
+    major, minor, patch = base
+    patch += 1
+    if patch >= 1000:
+        minor, patch = minor + 1, 0
+    if minor >= 100:
+        major, minor = major + 1, 0
+    return major, minor, patch
+
+
+def code(base, nightly):
+    major, minor, patch = base
+    value = major * 10_000_000 + minor * 100_000 + patch * 100 + int(nightly)
+    if not (0 <= minor < 100 and 0 <= patch < 1000 and 0 < value <= 2_100_000_000):
+        raise ValueError("Version exceeds Android versionCode range")
+    return value
+
+
+def make_plan(releases, source_version, channel, sha, run_id):
+    marker = f"<!-- emochy-run:{run_id} -->"
+    reused = list(versions([r for r in releases if marker in (r.get("body") or "")]))
+    source = tuple(map(int, source_version.split(".")[:3]))
+    existing = list(versions(releases))
+    # A user may bump the source version; otherwise advance beyond BOTH channels.
+    base = max(reused) if reused else max(source, increment(max(existing))) if existing else source
+    channels = ["stable", "nightly"] if channel == "both" else [channel]
+    entries = []
+    for item in channels:
+        nightly = item == "nightly"
+        version = ".".join(map(str, base)) + (".1" if nightly else "")
+        tag = ("emochy-nightly-" if nightly else "emochy-") + version
+        entries.append(dict(channel=item, version=version, code=code(base, nightly), tag=tag,
+                            file=f"Emochy-{version}-{item}-arm64.apk", nightly=nightly))
+    return dict(source_commit=sha, run_id=run_id, marker=marker, certificate_sha256=CERT,
+                package="com.emu.emochy", include=entries)
+
+
+def get_releases():
+    result = []
+    for page in range(1, 21):
+        req = urllib.request.Request(
+            f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/releases?per_page=100&page={page}",
+            headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                     "Accept": "application/vnd.github+json", "User-Agent": "Emochy-release"})
+        with urllib.request.urlopen(req, timeout=60) as response:
+            batch = json.load(response)
+        result.extend(batch)
+        if len(batch) < 100:
+            return result
+    raise RuntimeError("Too many releases; extend pagination before allocating a version")
+
+
+def prepare(channel):
+    source = re.search(r'versionName = .*?: "([\d.]+)"', (ROOT / "app/build.gradle.kts").read_text()).group(1)
+    plan = make_plan(get_releases(), source, channel, os.environ["GITHUB_SHA"], os.environ["GITHUB_RUN_ID"])
+    Path("release-plan.json").write_text(json.dumps(plan, indent=2) + "\n")
+    with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+        output.write("matrix=" + json.dumps({"include": plan["include"]}, separators=(",", ":")) + "\n")
+    print(json.dumps(plan, indent=2))
+
+
+def gh(*args):
+    return subprocess.run(["gh", *args], check=True, text=True, capture_output=True).stdout
+
+
+def publish():
+    plan = json.loads(Path("release-plan.json").read_text())
+    destination = Path("signed")
+    # Validate the whole release set before making either channel public.
+    for entry in plan["include"]:
+        apk = destination / entry["file"]
+        if not apk.is_file() or apk.stat().st_size < 1_000_000:
+            raise RuntimeError(f"Missing signed APK: {apk}")
+    for entry in plan["include"]:
+        apk = destination / entry["file"]
+        digest = hashlib.file_digest(apk.open("rb"), "sha256").hexdigest()
+        metadata = dict(**entry, source_commit=plan["source_commit"], sha256=digest,
+                        certificate_sha256=CERT, package=plan["package"], run_id=plan["run_id"])
+        manifest = destination / f"release-info-{entry['channel']}.json"
+        manifest.write_text(json.dumps(metadata, indent=2) + "\n")
+        sums = destination / f"SHA256SUMS-{entry['channel']}.txt"
+        sums.write_text(f"{digest}  {apk.name}\n")
+        notes = destination / f"notes-{entry['channel']}.md"
+        notes.write_text(
+            f"Emochy {entry['version']} • Emu • {entry['channel'].title()} (Android arm64).\n\n"
+            f"Tự động build từ mã nguồn `{plan['source_commit']}`, ký bằng khóa Emu hiện có. "
+            "Cập nhật giữ nguyên dữ liệu; Android yêu cầu bạn xác nhận cài đặt.\n\n"
+            "Bản fork do Emu tùy chỉnh và duy trì, dựa trên Mochy Music của realidkroo và các cộng tác viên (GPL-3.0). "
+            "Giấy phép và ghi nhận nguồn gốc được giữ trong mã nguồn/ứng dụng. Có hỗ trợ lập trình bằng AI.\n\n"
+            f"Tái tạo: `-PemochyVersionName={entry['version']} -PemochyVersionCode={entry['code']} "
+            f"-Pnightly={str(entry['nightly']).lower()} -PemochyFastCompile=true`.\n\n{plan['marker']}\n")
+        found = subprocess.run(["gh", "release", "view", entry["tag"], "--json", "body,targetCommitish,isDraft"],
+                               text=True, capture_output=True)
+        if found.returncode == 0:
+            previous = json.loads(found.stdout)
+            if plan["marker"] not in previous["body"] or previous["targetCommitish"] != plan["source_commit"]:
+                raise RuntimeError("Refusing to overwrite a release belonging to another run/commit")
+            if not previous["isDraft"]:
+                print(f"Already published: {entry['tag']}")
+                continue
+        else:
+            gh("release", "create", entry["tag"], "--draft", "--target", plan["source_commit"],
+               "--title", f"Emochy {entry['version']} • Emu • {entry['channel'].title()}",
+               "--notes-file", str(notes), *( ["--prerelease"] if entry["nightly"] else []))
+        gh("release", "upload", entry["tag"], str(apk), str(manifest), str(sums), "--clobber")
+        gh("release", "edit", entry["tag"], "--draft=false", "--latest=false" if entry["nightly"] else "--latest")
+        print(f"Published {entry['tag']}: {digest}")
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+            summary.write(f"- [{entry['version']} {entry['channel']}](https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/tag/{entry['tag']}) — versionCode {entry['code']} — Emu signed\n")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("action", choices=["prepare", "publish"])
+    parser.add_argument("--channel", choices=["both", "stable", "nightly"], default="both")
+    options = parser.parse_args()
+    prepare(options.channel) if options.action == "prepare" else publish()
