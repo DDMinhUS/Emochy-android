@@ -13,7 +13,7 @@ Derived from Mochy Music by realidkroo and contributors, ViviMusic and Metrolist
 
 - Push mã lên `main`: build **Stable và Nightly**. Push `nightly` hoặc `dev`: chỉ Nightly. Thay đổi tài liệu Markdown thuần túy không phát hành app.
 - Mở [Actions → Emochy Android release](https://github.com/DDMinhUS/Emochy-android/actions/workflows/emochy-release.yml) → **Run workflow** để phát hành mà không cần sửa mã; chọn `both`, `stable` hoặc `nightly`.
-- CI tự cấp phiên bản lớn hơn cả hai kênh đã phát hành, truyền version vào Gradle, biên dịch arm64 FOSS, ký lại bằng **khóa Emu hiện có**, kiểm tra gói/chữ ký/version/ZIP/khả năng cài đặt rồi mới công khai Release.
+- CI tự cấp phiên bản lớn hơn cả hai kênh đã phát hành, truyền version vào Gradle, biên dịch arm64 FOSS, ký lại bằng **khóa Emu hiện có**, kiểm tra gói/chữ ký/version/ZIP/cờ không debuggable rồi mới công khai Release. Kiểm thử cài đặt và dữ liệu thực tế cần điện thoại kết nối.
 - Khóa riêng nằm trong Actions Secrets `EMOCHY_KEYSTORE_BASE64`, `EMOCHY_KEY_ALIAS`, `EMOCHY_STORE_PASSWORD`, `EMOCHY_KEY_PASSWORD`. Không commit keystore, mật khẩu hoặc `local.properties`. Giữ bản sao lưu khóa riêng ngoại tuyến; đổi khóa sẽ làm mất khả năng cập nhật bản đã cài.
 - Bước Gradle chỉ có khóa build dùng tạm. Khóa Emu chỉ xuất hiện trong bước ký riêng và được xóa sau đó.
 - Cần bật Actions và cho workflow quyền ghi Contents (workflow đã khai báo). Các job được xếp hàng để tránh trùng phiên bản. Nếu lỗi: xem bước đỏ, sửa rồi **Re-run failed jobs**; không xóa Release đã công bố để tái sử dụng phiên bản.
