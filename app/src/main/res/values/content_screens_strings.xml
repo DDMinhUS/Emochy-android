@@ -17,7 +17,7 @@
     <string name="about_license_loading">Loading license text…</string>
     <string name="about_license_open_online">View on GitHub \u2192</string>
     <string name="about_license_failed">Couldn\'t read the bundled license file.</string>
-    <string name="about_cool_contributors">Cool contributors</string>
+    <string name="about_cool_contributors">Emochy maintainer</string>
     <string name="about_credits">Credits</string>
 
     <!-- Update Sheet -->

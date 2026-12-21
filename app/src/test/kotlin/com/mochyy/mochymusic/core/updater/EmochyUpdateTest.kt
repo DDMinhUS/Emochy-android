@@ -34,7 +34,7 @@ class EmochyUpdateTest {
     @Test fun editionIdentityAndRepositoryAreConsistent() {
         assertEquals("DDMinhUS", GithubOwner)
         assertEquals("Emochy-android", GithubRepo)
-        assertEquals("com.emu.emochy", BuildConfig.APPLICATION_ID)
+        assertEquals("com.emu.emochy" + if (BuildConfig.DEBUG) ".debug" else "", BuildConfig.APPLICATION_ID)
         assertEquals("https://emochy.vercel.app", WebsiteUrl)
     }
 }
