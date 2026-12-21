@@ -10,6 +10,10 @@ on:
         type: choice
         options: [both, stable, nightly]
         default: both
+      reuse_run:
+        description: Optional failed run ID with completed APK builds (retry signing/publishing only)
+        type: string
+        default: ''
 permissions:
   contents: read
 # Queue pushes; never cancel a build while a version is being signed/published.
@@ -19,6 +23,9 @@ concurrency:
 jobs:
   prepare:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
@@ -29,9 +36,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_CHANNEL: ${{ inputs.channel || (github.ref_name == 'main' && 'both' || 'nightly') }}
+          REUSE_RUN: ${{ inputs.reuse_run }}
         run: |
           python -m unittest discover -s scripts -v
-          python scripts/release.py prepare --channel "$RELEASE_CHANNEL"
+          if [ -n "$REUSE_RUN" ]; then
+            python scripts/release.py recover --run "$REUSE_RUN"
+          else
+            python scripts/release.py prepare --channel "$RELEASE_CHANNEL"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: release-plan
@@ -39,6 +51,7 @@ jobs:
           retention-days: 7
   build:
     needs: prepare
+    if: ${{ !inputs.reuse_run }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -80,10 +93,12 @@ jobs:
           retention-days: 1
   publish:
     needs: [prepare, build]
+    if: ${{ always() && needs.prepare.result == 'success' && (needs.build.result == 'success' || (inputs.reuse_run && needs.build.result == 'skipped')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -96,6 +111,8 @@ jobs:
           pattern: unsigned-*
           path: unsigned
           merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.reuse_run || github.run_id }}
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -126,7 +143,13 @@ jobs:
             "$sdk/zipalign" -P 16 -f 4 "unsigned/$file" "$RUNNER_TEMP/aligned.apk"
             "$sdk/apksigner" sign --ks "$keyfile" --ks-key-alias "$EMOCHY_KEY_ALIAS" --ks-pass env:EMOCHY_STORE_PASSWORD --key-pass env:EMOCHY_KEY_PASSWORD --out "signed/$file" "$RUNNER_TEMP/aligned.apk"
             "$sdk/apksigner" verify --verbose --print-certs "signed/$file" > "$RUNNER_TEMP/cert.txt"
-            grep -qi 'Signer #1 certificate SHA-256 digest: 27fd29d70542974663d8efc081c0947213fa590c8b00446c50c4874601d5e31f' "$RUNNER_TEMP/cert.txt"
+            grep -Fx 'Number of signers: 1' "$RUNNER_TEMP/cert.txt"
+            cert_digest="$(awk '/certificate SHA-256 digest:/ {print tolower($NF)}' "$RUNNER_TEMP/cert.txt")"
+            if [ "$cert_digest" != '27fd29d70542974663d8efc081c0947213fa590c8b00446c50c4874601d5e31f' ]; then
+              echo 'Unexpected public signing certificate:'
+              cat "$RUNNER_TEMP/cert.txt"
+              exit 1
+            fi
             "$sdk/zipalign" -c -P 16 4 "signed/$file"
             "$sdk/aapt" dump badging "signed/$file" > "$RUNNER_TEMP/badging.txt"
             grep -F "package: name='com.emu.emochy' versionCode='$code' versionName='$version'" "$RUNNER_TEMP/badging.txt"

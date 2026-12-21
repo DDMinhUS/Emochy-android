@@ -1,4 +1,11 @@
 import unittest
+import contextlib
+import json
+import os
+from pathlib import Path
+import tempfile
+from unittest.mock import patch
+import release
 from release import code, increment, make_plan
 
 
@@ -29,6 +36,26 @@ class VersionAllocation(unittest.TestCase):
             self.assertGreater(code(increment(old), False), code(old, True))
         with self.assertRaises(ValueError):
             code((210, 0, 0), True)
+
+    def test_publish_recovery_keeps_original_build_commit_and_plan(self):
+        original = make_plan([], "10.4.2", "both", "built-commit", "123")
+        run = dict(path=".github/workflows/emochy-release.yml", status="completed",
+                   head_repository=dict(full_name="DDMinhUS/Emochy-android"), head_sha="built-commit")
+        with tempfile.TemporaryDirectory() as temporary, contextlib.chdir(temporary):
+            Path("release-plan.json").write_text(json.dumps(original))
+            with patch.dict(os.environ, GITHUB_REPOSITORY="DDMinhUS/Emochy-android", GITHUB_OUTPUT="output.txt"):
+                with patch.object(release, "gh", side_effect=[json.dumps(run), ""]):
+                    release.recover("123")
+            self.assertEqual(json.loads(Path("release-plan.json").read_text()), original)
+            self.assertIn("matrix=", Path("output.txt").read_text())
+
+    def test_publish_recovery_rejects_foreign_repository(self):
+        run = dict(path=".github/workflows/emochy-release.yml", status="completed",
+                   head_repository=dict(full_name="someone/another-repo"))
+        with patch.dict(os.environ, GITHUB_REPOSITORY="DDMinhUS/Emochy-android"):
+            with patch.object(release, "gh", return_value=json.dumps(run)):
+                with self.assertRaises(RuntimeError):
+                    release.recover("123")
 
 
 if __name__ == "__main__":

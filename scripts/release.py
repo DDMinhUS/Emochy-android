@@ -84,6 +84,39 @@ def gh(*args):
     return subprocess.run(["gh", *args], check=True, text=True, capture_output=True).stdout
 
 
+def recover(run_id):
+    if not run_id.isdigit():
+        raise ValueError("Expected a numeric GitHub Actions run ID")
+    repo = os.environ["GITHUB_REPOSITORY"]
+    run = json.loads(gh("api", f"repos/{repo}/actions/runs/{run_id}"))
+    if run["path"] != ".github/workflows/emochy-release.yml" or run["status"] != "completed":
+        raise RuntimeError("Only a completed run of this repository's Android workflow can be reused")
+    if run["head_repository"]["full_name"].lower() != repo.lower():
+        raise RuntimeError("Cannot sign artifacts built from another repository")
+    gh("run", "download", run_id, "--repo", repo, "--name", "release-plan", "--dir", ".")
+    plan = json.loads(Path("release-plan.json").read_text())
+    if plan["source_commit"] != run["head_sha"] or plan["run_id"] != run_id:
+        raise RuntimeError("Release plan does not match its original build run")
+    if plan["package"] != "com.emu.emochy" or plan["certificate_sha256"] != CERT:
+        raise RuntimeError("Unexpected package or signing identity")
+    if plan["marker"] != f"<!-- emochy-run:{run_id} -->" or not 1 <= len(plan["include"]) <= 2:
+        raise RuntimeError("Unexpected original release plan")
+    for item in plan["include"]:
+        if item["channel"] not in ("stable", "nightly"):
+            raise RuntimeError("Unexpected release channel")
+        version = item["version"]
+        if not re.fullmatch(r"\d+\.\d+\.\d+(?:\.1)?", version):
+            raise RuntimeError("Invalid release version")
+        nightly = item["channel"] == "nightly"
+        base = tuple(map(int, version.split(".")[:3]))
+        expected = make_plan([], ".".join(map(str, base)), item["channel"], plan["source_commit"], run_id)["include"][0]
+        if item != expected or item["code"] != code(base, nightly):
+            raise RuntimeError("Unexpected artifact metadata")
+    with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+        output.write("matrix=" + json.dumps({"include": plan["include"]}, separators=(",", ":")) + "\n")
+    print(f"Reusing APK builds from {run_id}, source {plan['source_commit']}; all signing checks still apply.")
+
+
 def publish():
     plan = json.loads(Path("release-plan.json").read_text())
     destination = Path("signed")
@@ -132,7 +165,13 @@ def publish():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["prepare", "publish"])
+    parser.add_argument("action", choices=["prepare", "recover", "publish"])
     parser.add_argument("--channel", choices=["both", "stable", "nightly"], default="both")
+    parser.add_argument("--run", default="")
     options = parser.parse_args()
-    prepare(options.channel) if options.action == "prepare" else publish()
+    if options.action == "prepare":
+        prepare(options.channel)
+    elif options.action == "recover":
+        recover(options.run)
+    else:
+        publish()
